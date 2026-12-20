@@ -3,13 +3,14 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="JARVIS File Manager v3.2.0"
         Icon="jarvis.ico"
-        Height="780" Width="1240" MinHeight="560" MinWidth="860"
+        Height="780" Width="1240" MinHeight="500" MinWidth="640"
         Background="{StaticResource BgBrush}"
         Foreground="{StaticResource TextBrush}"
-        WindowStartupLocation="CenterScreen">
+        WindowStartupLocation="CenterScreen"
+        SizeChanged="Window_SizeChanged">
     <Grid>
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="224"/>
+            <ColumnDefinition x:Name="SidebarCol" Width="224"/>
             <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
 
@@ -42,7 +43,7 @@
             </DockPanel>
 
             <!-- KPI Cards -->
-            <UniformGrid Grid.Row="1" Columns="4" Margin="0,0,0,16">
+            <UniformGrid x:Name="KpiGrid" Grid.Row="1" Columns="4" Margin="0,0,0,16">
                 <Border Background="{StaticResource CardBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="8" Padding="14" Margin="0,0,10,0">
                     <StackPanel><TextBlock Text="Active Files" Foreground="{StaticResource MutedBrush}" FontSize="11"/><TextBlock x:Name="KpiFiles" Text="0" FontSize="22" FontWeight="Bold"/></StackPanel>
                 </Border>

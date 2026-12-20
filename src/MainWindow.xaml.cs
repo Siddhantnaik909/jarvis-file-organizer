@@ -149,6 +149,27 @@ public partial class MainWindow : Window
         }
     }
 
+    private void Window_SizeChanged(object sender, SizeChangedEventArgs e)
+    {
+        if (SidebarCol == null || KpiGrid == null) return;
+        double w = ActualWidth;
+        if (w < 800)
+        {
+            SidebarCol.Width = new GridLength(160);
+            KpiGrid.Columns = 2;
+        }
+        else if (w < 1200)
+        {
+            SidebarCol.Width = new GridLength(196);
+            KpiGrid.Columns = 2;
+        }
+        else
+        {
+            SidebarCol.Width = new GridLength(224);
+            KpiGrid.Columns = 4;
+        }
+    }
+
     protected override void OnClosed(EventArgs e)
     {
         _watcher?.Dispose();
