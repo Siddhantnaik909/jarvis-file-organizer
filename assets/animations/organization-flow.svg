@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="230" viewBox="0 0 1200 230" role="img" aria-labelledby="title desc">
+<title id="title">JARVIS discovery workflow</title><desc id="desc">Conceptual animation: choose folders, scan, classify and monitor.</desc>
+<style>
+@keyframes flow{to{stroke-dashoffset:-56}}
+@keyframes bright{0%,100%{opacity:.45}50%{opacity:1}}
+.flow{animation:flow 2.5s linear 4}.signal{animation:bright 3s ease-in-out 3}
+@media(prefers-reduced-motion:reduce){.flow,.signal{animation:none}}
+</style>
+<rect x="1" y="1" width="1198" height="228" rx="20" fill="#121212" stroke="#38342e"/>
+<text x="40" y="36" fill="#A8A39C" font-family="Segoe UI,Arial,sans-serif" font-size="15" letter-spacing="2">LOCAL WORKSPACE · CONCEPTUAL FLOW</text>
+<g fill="#1B1B1B" stroke="#52483a">
+<rect x="36" y="60" width="245" height="135" rx="12"/><rect x="330" y="60" width="245" height="135" rx="12"/><rect x="624" y="60" width="245" height="135" rx="12"/><rect x="918" y="60" width="245" height="135" rx="12"/>
+</g>
+<g stroke="#D4B483" fill="none" stroke-width="2" stroke-linecap="round">
+<path class="flow" stroke-dasharray="6 8" d="M285 128H325M579 128H619M873 128H913"/>
+<path d="M52 79h16l5 5h17v23H52z" fill="#282828"/>
+<circle cx="358" cy="93" r="14"/><path d="M368 103l11 11"/>
+<path d="M650 80h30v27h-30z M655 87h20M655 94h16"/>
+<path d="M941 97h9l5-12 8 20 6-12h12" class="signal"/>
+</g>
+<g font-family="Segoe UI,Arial,sans-serif" font-size="25" font-weight="600" fill="#F2EEE8">
+<text x="52" y="145">Select locations</text><text x="346" y="145">Scan files</text><text x="640" y="145">Classify</text><text x="934" y="145">Monitor</text>
+</g>
+<g font-family="Segoe UI,Arial,sans-serif" font-size="15" fill="#A8A39C">
+<text x="52" y="174">Folders and drives</text><text x="346" y="174">Local inventory</text><text x="640" y="174">Rule-based categories</text><text x="934" y="174">File changes</text>
+</g></svg>

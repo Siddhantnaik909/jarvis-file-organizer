@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="310" viewBox="0 0 1200 310" role="img" aria-labelledby="title desc">
+<title id="title">JARVIS</title><desc id="desc">Obsidian and champagne banner for intelligent file organization. Decorative animated orbit lines.</desc>
+<defs>
+<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#282828" stroke-width="1"/></pattern>
+<linearGradient id="edge"><stop stop-color="#121212"/><stop offset="1" stop-color="#282828"/></linearGradient>
+<style>
+@keyframes orbit {to {stroke-dashoffset:-160}}
+@keyframes pulse {0%,100% {opacity:.35} 50% {opacity:1}}
+.orbit{animation:orbit 14s linear 2}.pulse{animation:pulse 4s ease-in-out 3}
+@media(prefers-reduced-motion:reduce){.orbit,.pulse{animation:none}}
+</style></defs>
+<rect width="1200" height="310" rx="22" fill="#121212"/>
+<rect x="1" y="1" width="1198" height="308" rx="21" fill="url(#grid)" stroke="#38342e"/>
+<rect x="0" y="0" width="820" height="310" rx="22" fill="url(#edge)" opacity=".7"/>
+<g font-family="Segoe UI,Arial,sans-serif">
+<text x="68" y="66" font-size="17" letter-spacing="4" fill="#D4B483">NATIVE WINDOWS · ALPHA</text>
+<text x="64" y="146" font-size="83" font-weight="700" letter-spacing="11" fill="#F2EEE8">JARVIS</text>
+<text x="70" y="195" font-size="29" font-weight="500" fill="#D4B483">Intelligent file organization</text>
+<text x="70" y="233" font-size="19" fill="#A8A39C">Discover your files. Understand your workspace.</text>
+<rect x="70" y="258" width="110" height="26" rx="13" fill="#D4B483"/>
+<text x="125" y="276" font-size="12" fill="#121212" font-weight="600" text-anchor="middle">v0.1.0-alpha</text>
+</g>
+<g transform="translate(955 155)" fill="none">
+<circle r="105" stroke="#3F392E"/><circle r="86" stroke="#D4B483" stroke-width="1.5" stroke-dasharray="12 8" class="orbit"/>
+<circle r="62" stroke="#5b4e39"/><path d="M-48-14h35l10 12h54v49h-99z" fill="#282828" stroke="#D4B483" stroke-width="3" stroke-linejoin="round"/>
+<path d="M-24 20h45" stroke="#D4B483" stroke-width="3" stroke-linecap="round"/><circle cx="74" cy="-44" r="4" fill="#D4B483" class="pulse"/>
+</g></svg>
