@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JARVIS — Intelligent File Organizer for Windows</title>
+<style>
+  :root {
+    --bg: #121212; --surface: #1B1B1B; --elevated: #282828;
+    --border: #32302C; --accent: #D4B483; --text: #F2EEE8; --muted: #A8A39C;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+  header { padding: 18px 0; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: .5px; color: var(--accent); text-decoration: none; }
+  .brand img { width: 32px; height: 32px; border-radius: 8px; }
+  nav { display: flex; gap: 16px; flex-wrap: wrap; }
+  nav a { color: var(--muted); text-decoration: none; font-size: 14px; }
+  nav a:hover { color: var(--text); }
+  .hero { text-align: center; padding: 64px 0 48px; }
+  .hero img { width: 128px; height: 128px; border-radius: 24px; margin-bottom: 20px; }
+  .hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); letter-spacing: -.5px; color: var(--accent); margin-bottom: 12px; }
+  .hero p { max-width: 640px; margin: 0 auto 28px; color: var(--muted); font-size: 1.05rem; }
+  .btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn { padding: 11px 22px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 14px; border: 1px solid var(--border); background: var(--surface); color: var(--text); }
+  .btn.primary { background: var(--accent); color: #121212; border-color: var(--accent); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin: 32px 0; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+  .card h3 { color: var(--accent); font-size: 15px; margin-bottom: 6px; }
+  .card p { color: var(--muted); font-size: 13.5px; }
+  section { padding: 36px 0; border-top: 1px solid var(--border); }
+  h2 { font-size: 1.5rem; margin-bottom: 12px; }
+  pre { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px; overflow-x: auto; font-size: 13px; color: var(--text); }
+  footer { padding: 28px 0; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; text-align: center; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="#"><img src="../assets/branding/jarvis_logo.png" alt="JARVIS">JARVIS</a>
+      <nav>
+        <a href="#features">Features</a>
+        <a href="#install">Install</a>
+        <a href="#developer">Developers</a>
+        <a href="https://github.com/Siddhantnaik909/jarvis-file-organizer">GitHub</a>
+      </nav>
+    </header>
+
+    <div class="hero">
+      <img src="../assets/branding/jarvis_logo.png" alt="JARVIS Logo">
+      <h1>JARVIS File Organizer</h1>
+      <p>A native, 100% local Windows desktop file manager built with C# and .NET 10 WPF. Zero Python, zero Command Prompt windows, zero localhost servers, zero cloud uploads.</p>
+      <div class="btns">
+        <a class="btn primary" href="https://github.com/Siddhantnaik909/jarvis-file-organizer/releases">Download v3.2.0</a>
+        <a class="btn" href="ARCHITECTURE.md">Architecture Docs</a>
+      </div>
+    </div>
+
+    <section id="features">
+      <h2>Key Features</h2>
+      <div class="grid">
+        <div class="card"><h3>100% Native Desktop</h3><p>Built on C# / .NET 10 WPF (win-x64). Single self-contained executable with no separate runtime needed.</p></div>
+        <div class="card"><h3>Dynamic Discovery</h3><p>Detects Windows known folders and all ready drives with live free/total storage capacity.</p></div>
+        <div class="card"><h3>Recursive Monitoring</h3><p>Native FileSystemWatcher tracks Created, Changed, Deleted, and Renamed events in real time.</p></div>
+        <div class="card"><h3>Local Privacy First</h3><p>All scanning and classification runs strictly on your PC. Restricted credential names are flagged safely.</p></div>
+        <div class="card"><h3>Adaptive Layout</h3><p>Responsive sidebar and grid breakpoints for compact laptops, tablets, desktops, and ultrawide monitors.</p></div>
+        <div class="card"><h3>Obsidian &amp; Champagne</h3><p>Calm, refined luxury dark design system (#121212, #1B1B1B, #D4B483) built for clarity.</p></div>
+      </div>
+    </section>
+
+    <section id="install">
+      <h2>Install &amp; Run</h2>
+      <div class="grid">
+        <div class="card"><h3>Windows Installer</h3><p>Download <code>JARVIS_Setup_v3.exe</code>, run it for Desktop &amp; Start Menu shortcuts and a clean uninstaller.</p></div>
+        <div class="card"><h3>Portable Executable</h3><p>Download <code>JARVIS.exe</code> and launch directly without installation or separate .NET runtime.</p></div>
+      </div>
+    </section>
+
+    <section id="developer">
+      <h2>Build From Source</h2>
+      <pre>dotnet build src/JARVIS.csproj -c Release
+dotnet publish src/JARVIS.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o publish</pre>
+    </section>
+
+    <footer>
+      Copyright &copy; 2026 Siddhant Naik &middot; JARVIS Intelligent File Organizer
+    </footer>
+  </div>
+</body>
+</html>
