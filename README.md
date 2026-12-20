@@ -104,11 +104,15 @@ iscc installer/JARVIS_Setup_v3.iss
 
 ## Documentation
 
+- [Getting Started](docs/GETTING_STARTED.md)
+- [FAQ](docs/FAQ.md)
 - [Architecture Overview](docs/ARCHITECTURE.md)
 - [Product Website](https://siddhantnaik909.github.io/jarvis-file-organizer/)
 - [Changelog](CHANGELOG.md)
 - [Release Notes (`v0.1.0-alpha`)](RELEASE_NOTES.md)
+- [Support](SUPPORT.md)
 - [Contributing](CONTRIBUTING.md)
+- [Code of Conduct](CODE_OF_CONDUCT.md)
 - [Security Policy](SECURITY.md)
 
 ## Privacy & Security
