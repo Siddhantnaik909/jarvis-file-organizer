@@ -134,7 +134,7 @@ public partial class MainWindow : Window
         StatusText.Text = $"FileSystemWatcher active on {_activeRoot}";
     }
 
-    private void MainGrid_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+    private void OpenSelected_Click(object sender, RoutedEventArgs e)
     {
         if (MainGrid.SelectedItem is FileRow fr)
         {
@@ -148,6 +148,22 @@ public partial class MainWindow : Window
             StatusText.Text = $"Selected workspace: {_activeRoot}";
         }
     }
+
+    private void RevealSelected_Click(object sender, RoutedEventArgs e)
+    {
+        if (MainGrid.SelectedItem is FileRow fr)
+        {
+            var full = Path.Combine(fr.Location, fr.Name);
+            if (File.Exists(full))
+                Process.Start("explorer.exe", $"/select,\"{full}\"");
+        }
+        else if (MainGrid.SelectedItem is LocationRow lr && Directory.Exists(lr.Path))
+        {
+            Process.Start("explorer.exe", $"\"{lr.Path}\"");
+        }
+    }
+
+    private void MainGrid_MouseDoubleClick(object sender, MouseButtonEventArgs e) => OpenSelected_Click(sender, e);
 
     private void Window_SizeChanged(object sender, SizeChangedEventArgs e)
     {

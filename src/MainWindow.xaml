@@ -38,8 +38,12 @@
             </Grid.RowDefinitions>
 
             <DockPanel Grid.Row="0" Margin="0,0,0,16">
-                <TextBlock x:Name="PageHeading" Text="Workspace Overview" FontSize="22" FontWeight="Bold"/>
-                <TextBlock x:Name="MonitorBadge" Text="Monitor: OFF" Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center" HorizontalAlignment="Right" DockPanel.Dock="Right"/>
+                <TextBlock x:Name="PageHeading" Text="Workspace Overview" FontSize="20" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center">
+                    <Button Content="Open File" Click="OpenSelected_Click" Background="{StaticResource ElevatedBrush}" Foreground="{StaticResource TextBrush}" Padding="12,6" Margin="0,0,6,0"/>
+                    <Button Content="Open Folder" Click="RevealSelected_Click" Background="{StaticResource ElevatedBrush}" Foreground="{StaticResource TextBrush}" Padding="12,6" Margin="0,0,12,0"/>
+                    <TextBlock x:Name="MonitorBadge" Text="Monitor: OFF" Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center" FontSize="12"/>
+                </StackPanel>
             </DockPanel>
 
             <!-- KPI Cards -->
