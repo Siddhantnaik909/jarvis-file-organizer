@@ -6,86 +6,193 @@
 <title>JARVIS — Intelligent File Organizer for Windows</title>
 <style>
   :root {
-    --bg: #121212; --surface: #1B1B1B; --elevated: #282828;
-    --border: #32302C; --accent: #D4B483; --text: #F2EEE8; --muted: #A8A39C;
+    --bg: #0D0D0D; --surface: #151515; --elevated: #1F1F1F;
+    --line: rgba(242,238,232,0.08); --line-strong: rgba(212,180,131,0.32);
+    --accent: #D4B483; --text: #F2EEE8; --muted: #9A958E;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
-  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
-  header { padding: 18px 0; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
-  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: .5px; color: var(--accent); text-decoration: none; }
-  .brand img { width: 32px; height: 32px; border-radius: 8px; }
-  nav { display: flex; gap: 16px; flex-wrap: wrap; }
-  nav a { color: var(--muted); text-decoration: none; font-size: 14px; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.55;
+    overflow-x: hidden;
+    background-image:
+      radial-gradient(600px circle at 50% -10%, rgba(212,180,131,0.10), transparent 60%);
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  /* Floating glass header */
+  header {
+    position: sticky; top: 14px; z-index: 20;
+    margin: 14px auto 0; max-width: 1072px;
+    padding: 10px 18px; border-radius: 999px;
+    background: rgba(21,21,21,0.72); backdrop-filter: blur(14px);
+    border: 1px solid var(--line);
+    display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: .06em; color: var(--text); text-decoration: none; font-size: 13.5px; }
+  .brand img { width: 28px; height: 28px; border-radius: 7px; object-fit: cover; }
+  nav { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+  nav a { color: var(--muted); text-decoration: none; font-size: 13px; transition: color .25s var(--ease); }
   nav a:hover { color: var(--text); }
-  .hero { text-align: center; padding: 64px 0 48px; }
-  .hero img { width: 128px; height: 128px; border-radius: 24px; margin-bottom: 20px; }
-  .hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); letter-spacing: -.5px; color: var(--accent); margin-bottom: 12px; }
-  .hero p { max-width: 640px; margin: 0 auto 28px; color: var(--muted); font-size: 1.05rem; }
-  .btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-  .btn { padding: 11px 22px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 14px; border: 1px solid var(--border); background: var(--surface); color: var(--text); }
+  .nav-cta {
+    background: var(--accent); color: #121212 !important; font-weight: 600;
+    padding: 7px 14px; border-radius: 999px; font-size: 12.5px;
+    transition: transform .25s var(--ease), opacity .25s var(--ease);
+  }
+  .nav-cta:hover { transform: translateY(-1px); opacity: .92; }
+
+  /* Hero */
+  .hero { text-align: center; padding: 88px 0 64px; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 14px; border-radius: 999px; font-size: 12px; color: var(--accent);
+    background: rgba(212,180,131,0.08); border: 1px solid var(--line-strong);
+    margin-bottom: 24px;
+    animation: rise .7s var(--ease) both;
+  }
+  .pill .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); animation: pulse 2s infinite; }
+  .hero-logo {
+    width: 112px; height: 112px; border-radius: 26px; margin: 0 auto 24px; display: block;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.55), 0 0 0 1px var(--line);
+    animation: rise .8s .05s var(--ease) both;
+  }
+  .hero h1 {
+    font-size: clamp(2.4rem, 6vw, 4.4rem); font-weight: 700; letter-spacing: -0.04em; line-height: 1.05;
+    margin-bottom: 18px;
+    background: linear-gradient(180deg, #F2EEE8 30%, #B8A586 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    animation: rise .8s .1s var(--ease) both;
+  }
+  .hero p {
+    max-width: 580px; margin: 0 auto 32px; color: var(--muted); font-size: 1.05rem;
+    animation: rise .8s .16s var(--ease) both;
+  }
+  .btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; animation: rise .8s .22s var(--ease) both; }
+  .btn {
+    padding: 12px 24px; border-radius: 10px; text-decoration: none; font-weight: 600; font-size: 13.5px;
+    border: 1px solid var(--line); background: var(--surface); color: var(--text);
+    transition: transform .28s var(--ease), border-color .28s var(--ease), background .28s var(--ease);
+  }
+  .btn:hover { transform: translateY(-2px); border-color: var(--line-strong); background: var(--elevated); }
   .btn.primary { background: var(--accent); color: #121212; border-color: var(--accent); }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin: 32px 0; }
-  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
-  .card h3 { color: var(--accent); font-size: 15px; margin-bottom: 6px; }
+  .btn.primary:hover { background: #E0C496; }
+
+  /* Kinetic marquee */
+  .marquee-wrap {
+    overflow: hidden; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    padding: 14px 0; margin: 24px 0 64px;
+    mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+  }
+  .marquee { display: flex; gap: 40px; white-space: nowrap; width: max-content; animation: scroll 28s linear infinite; color: var(--muted); font-size: 12.5px; letter-spacing: .12em; text-transform: uppercase; }
+  .marquee span b { color: var(--accent); font-weight: 500; margin-right: 40px; }
+
+  /* Bento grid */
+  section { padding: 48px 0; }
+  .eyebrow { color: var(--accent); font-size: 11.5px; letter-spacing: .16em; text-transform: uppercase; margin-bottom: 10px; }
+  h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); letter-spacing: -.03em; margin-bottom: 24px; }
+  .bento { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  @media (max-width: 860px) { .bento { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .bento { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 24px;
+    transition: transform .35s var(--ease), border-color .35s var(--ease), background .35s var(--ease);
+    position: relative; overflow: hidden;
+  }
+  .card:hover { transform: translateY(-4px); border-color: var(--line-strong); background: #191919; }
+  .card .num { font-size: 11px; color: var(--accent); font-family: ui-monospace, monospace; margin-bottom: 14px; opacity: .85; }
+  .card h3 { font-size: 15.5px; font-weight: 600; margin-bottom: 8px; letter-spacing: -.01em; }
   .card p { color: var(--muted); font-size: 13.5px; }
-  section { padding: 36px 0; border-top: 1px solid var(--border); }
-  h2 { font-size: 1.5rem; margin-bottom: 12px; }
-  pre { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px; overflow-x: auto; font-size: 13px; color: var(--text); }
-  footer { padding: 28px 0; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; text-align: center; }
-  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+  .card.span2 { grid-column: span 2; }
+  @media (max-width: 560px) { .card.span2 { grid-column: span 1; } }
+
+  /* Code block */
+  pre {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+    padding: 20px; overflow-x: auto; font-size: 13px; color: var(--text);
+    font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+  }
+  code { color: var(--accent); font-family: ui-monospace, monospace; font-size: 12.5px; }
+
+  footer {
+    margin-top: 56px; padding: 28px 0 40px; border-top: 1px solid var(--line);
+    color: var(--muted); font-size: 12.5px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+  }
+
+  @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
+  @keyframes scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  }
 </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <a class="brand" href="#"><img src="jarvis_logo.png" alt="JARVIS">JARVIS</a>
-      <nav>
-        <a href="#features">Features</a>
-        <a href="#install">Install</a>
-        <a href="#developer">Developers</a>
-        <a href="https://github.com/Siddhantnaik909/jarvis-file-organizer">GitHub</a>
-      </nav>
-    </header>
+  <header>
+    <a class="brand" href="#"><img src="jarvis_logo.png" alt="JARVIS">JARVIS</a>
+    <nav>
+      <a href="#features">Features</a>
+      <a href="#install">Install</a>
+      <a href="#developer">Developers</a>
+      <a class="nav-cta" href="https://github.com/Siddhantnaik909/jarvis-file-organizer/releases/tag/v0.1.0-alpha">Download v0.1.0-alpha</a>
+    </nav>
+  </header>
 
+  <div class="wrap">
     <div class="hero">
-      <img src="jarvis_logo.png" alt="JARVIS Logo">
-      <h1>JARVIS File Organizer</h1>
-      <p>A native, 100% local Windows desktop file manager built with C# and .NET 10 WPF. Zero Python, zero Command Prompt windows, zero localhost servers, zero cloud uploads.</p>
+      <div class="pill"><span class="dot"></span> v0.1.0-alpha &middot; Native Windows x64</div>
+      <img class="hero-logo" src="jarvis_logo.png" alt="JARVIS Logo">
+      <h1>Organize intelligently.<br>Work effortlessly.</h1>
+      <p>A privacy-first native Windows desktop file manager built with C# and .NET 10 WPF. Zero Python, zero Command Prompt windows, zero localhost servers, zero cloud uploads.</p>
       <div class="btns">
-        <a class="btn primary" href="https://github.com/Siddhantnaik909/jarvis-file-organizer/releases">Download v0.1.0-alpha</a>
-        <a class="btn" href="ARCHITECTURE.md">Architecture Docs</a>
+        <a class="btn primary" href="https://github.com/Siddhantnaik909/jarvis-file-organizer/releases/tag/v0.1.0-alpha">Download Installer</a>
+        <a class="btn" href="https://github.com/Siddhantnaik909/jarvis-file-organizer">View on GitHub</a>
       </div>
     </div>
+  </div>
 
+  <div class="marquee-wrap">
+    <div class="marquee">
+      <span>Native C# / .NET 10 WPF <b>&bull;</b> 100% Local Privacy <b>&bull;</b> Zero Runtime Dependencies <b>&bull;</b> Recursive FileSystemWatcher <b>&bull;</b> Obsidian &amp; Champagne <b>&bull;</b></span>
+      <span>Native C# / .NET 10 WPF <b>&bull;</b> 100% Local Privacy <b>&bull;</b> Zero Runtime Dependencies <b>&bull;</b> Recursive FileSystemWatcher <b>&bull;</b> Obsidian &amp; Champagne <b>&bull;</b></span>
+    </div>
+  </div>
+
+  <div class="wrap">
     <section id="features">
-      <h2>Key Features</h2>
-      <div class="grid">
-        <div class="card"><h3>100% Native Desktop</h3><p>Built on C# / .NET 10 WPF (win-x64). Single self-contained executable with no separate runtime needed.</p></div>
-        <div class="card"><h3>Dynamic Discovery</h3><p>Detects Windows known folders and all ready drives with live free/total storage capacity.</p></div>
-        <div class="card"><h3>Recursive Monitoring</h3><p>Native FileSystemWatcher tracks Created, Changed, Deleted, and Renamed events in real time.</p></div>
-        <div class="card"><h3>Local Privacy First</h3><p>All scanning and classification runs strictly on your PC. Restricted credential names are flagged safely.</p></div>
-        <div class="card"><h3>Adaptive Layout</h3><p>Responsive sidebar and grid breakpoints for compact laptops, tablets, desktops, and ultrawide monitors.</p></div>
-        <div class="card"><h3>Obsidian &amp; Champagne</h3><p>Calm, refined luxury dark design system (#121212, #1B1B1B, #D4B483) built for clarity.</p></div>
+      <div class="eyebrow">Capabilities</div>
+      <h2>Built for clarity &amp; speed.</h2>
+      <div class="bento">
+        <div class="card span2"><div class="num">01</div><h3>100% Native Windows Desktop</h3><p>Single self-contained C# / .NET 10 WPF executable for Windows 10/11 x64. Launch directly without installing Python, browsers, or a separate .NET runtime.</p></div>
+        <div class="card"><div class="num">02</div><h3>Local Privacy First</h3><p>All scanning and classification happens strictly on your PC. Restricted credential filenames are flagged safely.</p></div>
+        <div class="card"><div class="num">03</div><h3>Dynamic Discovery</h3><p>Detects Windows known folders and all ready drives with live free and total storage capacity.</p></div>
+        <div class="card"><div class="num">04</div><h3>Recursive Monitoring</h3><p>Native FileSystemWatcher tracks Created, Changed, Deleted, and Renamed events in real time.</p></div>
+        <div class="card"><div class="num">05</div><h3>Adaptive Breakpoints</h3><p>Smoothly adapts sidebar and grid columns for compact laptops, tablets, desktops, and ultrawide monitors.</p></div>
       </div>
     </section>
 
     <section id="install">
-      <h2>Install &amp; Run</h2>
-      <div class="grid">
-        <div class="card"><h3>Windows Installer</h3><p>Download <code>JARVIS_Setup_v0.1.0-alpha.exe</code>, run it for Desktop &amp; Start Menu shortcuts and a clean uninstaller.</p></div>
-        <div class="card"><h3>Portable Executable</h3><p>Download <code>JARVIS_Portable_v0.1.0-alpha.exe</code> and launch directly without installation or separate .NET runtime.</p></div>
+      <div class="eyebrow">Distribution</div>
+      <h2>Two ways to run.</h2>
+      <div class="bento" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));">
+        <div class="card"><div class="num">INSTALLER</div><h3>Windows Setup</h3><p>Download <code>JARVIS_Setup_v0.1.0-alpha.exe</code> (42.99 MB) for Desktop &amp; Start Menu shortcuts and a clean uninstaller.</p></div>
+        <div class="card"><div class="num">PORTABLE</div><h3>Standalone EXE</h3><p>Download <code>JARVIS_Portable_v0.1.0-alpha.exe</code> (133.61 MB) and run directly with zero installation.</p></div>
       </div>
     </section>
 
     <section id="developer">
-      <h2>Build From Source</h2>
-      <pre>dotnet build src/JARVIS.csproj -c Release
+      <div class="eyebrow">Open Source Structure</div>
+      <h2>Build from source.</h2>
+      <pre>git clone https://github.com/Siddhantnaik909/jarvis-file-organizer.git
+cd jarvis-file-organizer
+dotnet build src/JARVIS.csproj -c Release
 dotnet publish src/JARVIS.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o publish</pre>
     </section>
 
     <footer>
-      Copyright &copy; 2026 Siddhant Naik &middot; JARVIS Intelligent File Organizer
+      <span>&copy; 2026 Siddhant Naik &middot; JARVIS Intelligent File Organizer</span>
+      <span>Native Windows &middot; Local-first &middot; Obsidian &amp; Champagne</span>
     </footer>
   </div>
 </body>
