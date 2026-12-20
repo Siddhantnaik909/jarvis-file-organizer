@@ -1,0 +1,38 @@
+name: Build JARVIS (Windows)
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Restore dependencies
+        run: dotnet restore src/JARVIS.csproj
+
+      - name: Build Release
+        run: dotnet build src/JARVIS.csproj -c Release --no-restore
+
+      - name: Publish self-contained win-x64 EXE
+        run: dotnet publish src/JARVIS.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o publish
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: JARVIS-win-x64
+          path: publish/JARVIS.exe

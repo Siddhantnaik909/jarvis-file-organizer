@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>JARVIS</AssemblyName>
+    <Version>3.2.0</Version>
+    <ApplicationIcon>jarvis.ico</ApplicationIcon>
+    <Authors>JARVIS</Authors>
+    <Description>Native Windows File Manager (Obsidian &amp; Champagne)</Description>
+  </PropertyGroup>
+</Project>
