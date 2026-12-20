@@ -3,13 +3,45 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              StartupUri="MainWindow.xaml">
     <Application.Resources>
-        <SolidColorBrush x:Key="BgBrush" Color="#121212"/>
-        <SolidColorBrush x:Key="SideBrush" Color="#161616"/>
-        <SolidColorBrush x:Key="CardBrush" Color="#1B1B1B"/>
-        <SolidColorBrush x:Key="ElevatedBrush" Color="#282828"/>
-        <SolidColorBrush x:Key="BorderBrush" Color="#32302C"/>
+        <SolidColorBrush x:Key="BgBrush" Color="#0D0D0D"/>
+        <SolidColorBrush x:Key="SideBrush" Color="#121212"/>
+        <SolidColorBrush x:Key="CardBrush" Color="#171717"/>
+        <SolidColorBrush x:Key="ElevatedBrush" Color="#222222"/>
+        <SolidColorBrush x:Key="BorderBrush" Color="#2A2825"/>
         <SolidColorBrush x:Key="AccentBrush" Color="#D4B483"/>
+        <SolidColorBrush x:Key="AccentHoverBrush" Color="#E0C496"/>
         <SolidColorBrush x:Key="TextBrush" Color="#F2EEE8"/>
-        <SolidColorBrush x:Key="MutedBrush" Color="#A8A39C"/>
+        <SolidColorBrush x:Key="MutedBrush" Color="#9A958E"/>
+
+        <!-- Modern rounded button style (no default WPF chrome) -->
+        <Style TargetType="Button">
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FontSize" Value="12.5"/>
+            <Setter Property="Padding" Value="12,8"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="8"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                              VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Opacity" Value="0.88"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Bd" Property="Opacity" Value="0.76"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
     </Application.Resources>
 </Application>
