@@ -1,12 +1,12 @@
 [Setup]
 AppName=JARVIS File Manager
-AppVersion=3.2.0
+AppVersion=0.1.0-alpha
 AppPublisher=JARVIS
-SetupIconFile=JARVIS_Native\jarvis.ico
+SetupIconFile=..\assets\branding\jarvis.ico
 DefaultDirName={autopf}\JARVIS File Manager
 DefaultGroupName=JARVIS File Manager
-OutputDir=dist_v3
-OutputBaseFilename=JARVIS_Setup_v3
+OutputDir=..\..\dist_v3
+OutputBaseFilename=JARVIS_Setup_v0.1.0-alpha
 Compression=lzma2
 SolidCompression=yes
 UninstallDisplayIcon={app}\JARVIS.exe

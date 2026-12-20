@@ -8,7 +8,7 @@
 
 ![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011%20x64-121212?style=flat-square&labelColor=1B1B1B&color=D4B483)
 ![Framework](https://img.shields.io/badge/.NET-10.0%20LTS%20WPF-121212?style=flat-square&labelColor=1B1B1B&color=D4B483)
-![Version](https://img.shields.io/badge/Version-3.2.0-121212?style=flat-square&labelColor=1B1B1B&color=D4B483)
+![Version](https://img.shields.io/badge/Version-0.1.0--alpha-121212?style=flat-square&labelColor=1B1B1B&color=D4B483)
 ![Privacy](https://img.shields.io/badge/Privacy-100%25%20Local-121212?style=flat-square&labelColor=1B1B1B&color=D4B483)
 
 </div>

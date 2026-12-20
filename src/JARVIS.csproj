@@ -6,7 +6,7 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <AssemblyName>JARVIS</AssemblyName>
-    <Version>3.2.0</Version>
+    <Version>0.1.0-alpha</Version>
     <ApplicationIcon>jarvis.ico</ApplicationIcon>
     <Authors>JARVIS</Authors>
     <Description>Native Windows File Manager (Obsidian &amp; Champagne)</Description>

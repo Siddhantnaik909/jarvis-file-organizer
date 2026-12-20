@@ -1,7 +1,7 @@
 <Window x:Class="JARVIS.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="JARVIS File Manager v3.2.0"
+        Title="JARVIS File Manager v0.1.0-alpha"
         Icon="jarvis.ico"
         Height="780" Width="1240" MinHeight="500" MinWidth="640"
         Background="{StaticResource BgBrush}"
@@ -18,7 +18,7 @@
         <Border Grid.Column="0" Background="{StaticResource SideBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,1,0">
             <StackPanel Margin="12,16">
                 <TextBlock Text="JARVIS" FontSize="18" FontWeight="Bold" Foreground="{StaticResource AccentBrush}" Margin="10,0,0,4"/>
-                <TextBlock Text="Native File Manager 3.1" FontSize="11" Foreground="{StaticResource MutedBrush}" Margin="10,0,0,20"/>
+                <TextBlock Text="Native File Manager 0.1.0-alpha" FontSize="11" Foreground="{StaticResource MutedBrush}" Margin="10,0,0,20"/>
                 <Button Content="Overview" Click="NavOverview_Click" HorizontalContentAlignment="Left" Padding="12,9" Margin="0,2" Background="{StaticResource ElevatedBrush}" Foreground="{StaticResource TextBrush}" BorderThickness="0"/>
                 <Button Content="Locations &amp; Drives" Click="NavLocations_Click" HorizontalContentAlignment="Left" Padding="12,9" Margin="0,2" Background="Transparent" Foreground="{StaticResource MutedBrush}" BorderThickness="0"/>
                 <Button Content="Files" Click="NavFiles_Click" HorizontalContentAlignment="Left" Padding="12,9" Margin="0,2" Background="Transparent" Foreground="{StaticResource MutedBrush}" BorderThickness="0"/>
