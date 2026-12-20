@@ -13,7 +13,7 @@ UninstallDisplayIcon={app}\JARVIS.exe
 DisableProgramGroupPage=yes
 
 [Files]
-Source: "dist_v3\JARVIS.exe"; DestDir: "{app}"; Flags: ignoreversion
+Source: "..\..\dist_v3\JARVIS.exe"; DestDir: "{app}"; Flags: ignoreversion
 
 [Icons]
 Name: "{group}\JARVIS File Manager"; Filename: "{app}\JARVIS.exe"
